@@ -1,4 +1,5 @@
-const TARGET = "https://script.google.com/macros/s/AKfycbww-Iy6RGU_t3OUIe0Ub5k0aK3BI26dCVr01EKuLkURkFG70n9B753WYPIeYtOULzuwgQ/exec";
+// TARGET is now loaded from environment variable (env.TARGET)
+// This allows different targets for Dev and Prod workers.
 const SECRET = "e709039ecbcbf6c8a15c5bdb5507351f"; // same as Apps Script
 
 export default {
@@ -31,8 +32,11 @@ export default {
     }
 
     // Forward to Apps Script
+    // Fallback for local dev if env.TARGET is missing (though it should be set in .dev.vars or wrangler.toml)
+    // Fallback for local dev if env.TARGET is missing (though it should be set in .dev.vars or wrangler.toml)
+    const scriptUrl = env.TARGET || "MISSING_ENV_TARGET";
     const url = new URL(request.url);
-    const targetUrl = TARGET + (url.search || "");
+    const targetUrl = scriptUrl + (url.search || "");
 
     // 💡 IMPORTANT: Do not forward browser headers to Google! 
     // Forwarding Host, Origin, or Referer can trigger Google's security/blocked pages.

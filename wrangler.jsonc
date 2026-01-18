@@ -9,6 +9,11 @@
 	"compatibility_date": "2025-11-11",
 	"observability": {
 		"enabled": true
+	},
+	"env": {
+		"production": {
+			"name": "journalpwa1-proxy-prod"
+		}
 	}
 	/**
 	 * Smart Placement
